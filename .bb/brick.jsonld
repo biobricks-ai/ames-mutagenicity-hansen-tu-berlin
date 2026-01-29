@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "schema": "https://schema.org/",
+      "dcat": "http://www.w3.org/ns/dcat#",
+      "dcterms": "http://purl.org/dc/terms/",
+      "prov": "http://www.w3.org/ns/prov#"
+    }
+  ],
+  "@type": "schema:Dataset",
+  "schema:name": "ames-mutagenicity-hansen-tu-berlin",
+  "schema:description": "The Ames Mutagenicity Benchmark Dataset (Hansen et al.) contains 6,512 chemical compounds with their Ames mutagenicity labels. This dataset was curated by TU Berlin and is widely used for training and validating in silico models for predicting mutagenic potential. The data includes chemical structures represented as SMILES strings, CAS Registry Numbers, and binary mutagenicity classification (0 = non-mutagenic, 1 = mutagenic). The dataset aggregates data from multiple sources including the Bursi mutagenicity dataset, the outcome of the benchmark calculation for the Ames test prediction, and others, creating a high-quality benchmark for QSAR modeling in toxicology.",
+  "schema:keywords": ["toxicology", "ames-test", "mutagenicity", "qsar", "chemistry", "safety"],
+  "dcterms:license": "http://creativecommons.org/licenses/by/4.0/",
+  "schema:dateCreated": "2026-01-29",
+  "schema:version": "1.0.0",
+  "schema:creator": {"@type": "schema:Organization", "schema:name": "BioBricks.ai"},
+  "dcat:distribution": [{
+    "@type": "dcat:Distribution",
+    "dcat:downloadURL": "brick/data.parquet",
+    "dcat:mediaType": "application/x-parquet"
+  }]
+}

@@ -1,0 +1,60 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "tables": [{
+    "url": "brick/data.parquet",
+    "tableSchema": {
+      "columns": [
+        {
+          "name": "cas_no",
+          "titles": "CAS Registry Number",
+          "dc:description": "Unique identifier for the chemical substance",
+          "datatype": "string",
+          "propertyUrl": "http://semanticscience.org/resource/CHEMINF_000446",
+          "required": false
+        },
+        {
+          "name": "source",
+          "titles": "Data Source",
+          "dc:description": "Original source dataset (e.g., Bursi, etc.)",
+          "datatype": "string"
+        },
+        {
+          "name": "activity",
+          "titles": "Mutagenicity Label",
+          "dc:description": "Binary classification of Ames mutagenicity (1 = mutagenic, 0 = non-mutagenic)",
+          "datatype": "integer",
+          "propertyUrl": "http://purl.obolibrary.org/obo/MI_0800",
+          "required": true
+        },
+        {
+          "name": "steroid",
+          "titles": "Steroid Indicator",
+          "dc:description": "Flag indicating if the compound is a steroid",
+          "datatype": "boolean"
+        },
+        {
+          "name": "wdi",
+          "titles": "WDI",
+          "dc:description": "World Drug Index reference or flag",
+          "datatype": "string"
+        },
+        {
+          "name": "canonical_smiles",
+          "titles": "Canonical SMILES",
+          "dc:description": "Canonical Simplified Molecular Input Line Entry System string representation of the molecule",
+          "datatype": "string",
+          "propertyUrl": "http://semanticscience.org/resource/CHEMINF_000018",
+          "required": true
+        },
+        {
+          "name": "reference",
+          "titles": "Literature Reference",
+          "dc:description": "Citation or reference for the data point",
+          "datatype": "string"
+        }
+      ],
+      "aboutUrl": "{canonical_smiles}"
+    }
+  }],
+  "dc:conformsTo": "http://www.w3.org/ns/csvw"
+}
