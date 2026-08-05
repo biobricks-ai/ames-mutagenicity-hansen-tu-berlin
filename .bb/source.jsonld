@@ -1,0 +1,49 @@
+{
+  "@context": "../../context/source.context.jsonld",
+  "@type": "dcat:Dataset",
+  "@id": "https://biobricks.ai/bricks/ames-mutagenicity-hansen-tu-berlin",
+  "dcterms:title": "Ames Mutagenicity Benchmark Dataset (Hansen et al., TU Berlin)",
+  "dcterms:description": "The Hansen et al. Ames mutagenicity benchmark: 6,512 chemical compounds with binary Ames mutagenicity labels, SMILES, CAS numbers, and source annotations. The brick downloads Mutagenicity_N6512.csv directly from the TU Berlin Machine Learning Group toxbenchmark server (Hansen et al. 2009, J. Med. Chem. / J. Chem. Inf. Model., DOI 10.1021/ci900161g). The authoritative TU Berlin source states no explicit license and only requests citation.",
+  "dcterms:license": {
+    "@id": "UNSTATED",
+    "dcterms:title": "No license stated (public benchmark; citation requested)"
+  },
+  "biobricks:licenseName": "Unstated (public benchmark; citation requested, no explicit license)",
+  "biobricks:licenseClass": "unknown",
+  "biobricks:merckCommercialUse": "prohibited",
+  "biobricks:licenseEvidence": [
+    {
+      "source": "https://doc.ml.tu-berlin.de/toxbenchmark/",
+      "quote": "If you use this data set for publications please cite our paper -- no explicit open-source or Creative Commons license is declared; no redistribution terms are specified.",
+      "confidence": "high"
+    },
+    {
+      "source": "stages/01_download.py",
+      "quote": "url = \"http://doc.ml.tu-berlin.de/toxbenchmark/Mutagenicity_N6512.csv\"",
+      "confidence": "high"
+    },
+    {
+      "source": ".bb/provenance.jsonld",
+      "quote": "\"dcterms:publisher\": \"Technische Universitat Berlin, Machine Learning Group\", \"dcterms:issued\": \"2009\", \"schema:citation\": \"Hansen, K., et al. (2009). Benchmark Dataset for In Silico Prediction of Ames Mutagenicity. Journal of Medicinal Chemistry, 52(21), 6573-6587.\"",
+      "confidence": "high"
+    }
+  ],
+  "biobricks:reviewed": false,
+  "biobricks:reviewNotes": "Determined by license-provenance annotation agent (Claude). The download stage fetches Mutagenicity_N6512.csv from the TU Berlin toxbenchmark server. The TU Berlin landing page (verified by WebFetch) declares NO license (no CC, MIT, etc.) and only asks users to cite the Hansen et al. paper; the data are described as a 'public'/'nonconfidential' benchmark. With no explicit redistribution grant, the license is UNSTATED -> licenseClass 'unknown' (Schedule A marker Lr), and the conservative contract-facing verdict is that commercial use/redistribution is PROHIBITED. NOTE FOR REVIEWER: this repo's existing .bb/brick.jsonld asserts 'dcterms:license: http://creativecommons.org/licenses/by/4.0/' -- that CC BY 4.0 claim is NOT supported by the authoritative TU Berlin source and appears to be a BioBricks self-assertion; it should be corrected.",
+  "dcterms:bibliographicCitation": "Hansen, K., et al. (2009). Benchmark Dataset for In Silico Prediction of Ames Mutagenicity. J. Chem. Inf. Model. 49(9):2077-2081. DOI 10.1021/ci900161g",
+  "dcterms:identifier": "10.1021/ci900161g",
+  "dcterms:publisher": "Technische Universitaet Berlin, Machine Learning Group",
+  "prov:wasDerivedFrom": [
+    {
+      "@type": "dcat:Dataset",
+      "@id": "https://doc.ml.tu-berlin.de/toxbenchmark/",
+      "dcterms:title": "Hansen et al. Ames Mutagenicity Benchmark (Mutagenicity_N6512)",
+      "dcterms:license": {
+        "@id": "UNSTATED",
+        "dcterms:title": "No license stated (citation requested)"
+      },
+      "dcat:downloadURL": "http://doc.ml.tu-berlin.de/toxbenchmark/Mutagenicity_N6512.csv",
+      "dcterms:publisher": "Technische Universitaet Berlin, Machine Learning Group"
+    }
+  ]
+}
